@@ -1,6 +1,6 @@
-# Quantum Block Encoding of Semiseparable Matrices (QBE)
+# Quantum block encoding for semiseparable matrices (QBES)
 
-[![MATLAB](https://img.shields.io/badge/MATLAB-2023a-blue.svg)](https://www.mathworks.com/products/matlab.html)
+[![MATLAB](https://img.shields.io/badge/MATLAB-2024b-blue.svg)](https://www.mathworks.com/products/matlab.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![QCLAB](https://img.shields.io/badge/QCLAB-Toolbox-orange.svg)](https://github.com/QuantumComputingLab/qclab)
 
@@ -18,12 +18,12 @@ A **MATLAB implementation** of quantum block-encoding constructions for **semise
 
 ## Installation
 
-| Step                         | Command                                                           |
-| ---------------------------- | ----------------------------------------------------------------- |
-| 1. Clone the repository      | `git clone https://github.com/yourusername/qbe-semiseparable.git` |
-| 2. Change directory          | `cd qbe-semiseparable`                                            |
-| 3. Add MATLAB folder to path | `addpath(genpath(fullfile(pwd,'Matlab')))`                        |
-| 4. Install QCLAB             | [QCLAB Toolbox](https://github.com/QuantumComputingLab/qclab)     |
+| Step                         | Command                                                                |
+| ---------------------------- | -----------------------------------------------------------------------|
+| 1. Clone the repository      | `git clone https://github.com/Giacomo-Antonioli/qbe-semiseparable.git` |
+| 2. Change directory          | `cd qbe-semiseparable`                                                 |
+| 3. Add MATLAB folder to path | `addpath(genpath(fullfile(pwd,'Matlab')))`                             |
+| 4. Install QCLAB             | [QCLAB Toolbox](https://github.com/QuantumComputingLab/qclab)          |
 
 ---
 
@@ -59,7 +59,7 @@ qbe-semiseparable/
 
 ## References
 
-* Antonioli G., Boito P., Del Corso G.M., Porcelli M., *Quantum Block Encoding of Semiseparable Matrices*, 2025.
+* Antonioli G., Boito P., Del Corso G.M., Porcelli M., *Quantum block encoding for semiseparable matrices*, 2025.
 * QCLAB Toolbox: [https://github.com/QuantumComputingLab/qclab](https://github.com/QuantumComputingLab/qclab)
 
 ---

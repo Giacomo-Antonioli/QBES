@@ -23,6 +23,11 @@ function [M] = MakeUnitary(A)
 %
 
 N = size(A, 1);
-M = [A, sqrtm(eye(N) - A' * A);
-     sqrtm(eye(N) - A' * A), -A];
+C = eye(N) - A' * A;
+if isdiag(C)
+    C = sqrt(C);     % also when an entry of A is 1 (sqrtm warns that C is singular)
+else
+    C = sqrtm(C);
+end
+M = [A, C; C, -A];
 end

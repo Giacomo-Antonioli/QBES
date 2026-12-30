@@ -17,6 +17,11 @@ function [circ] = Dz_Gate(u,v,n,offset)
 %   OUTPUT:
 %       circ - qclab.QCircuit object implementing the Dz gate
 %
+%   The entries of 1/u are scaled by mu = min(abs(u)), so that they are at
+%   most 1 in modulus and the gates are unitary. The circuit encodes mu*Dz/2.
+%
+
+mu = min(abs(u));
 
 if nargin == 3
     % Initialize circuit with n+3 qubits
@@ -34,7 +39,7 @@ if nargin == 3
     circ.push_back(qclab.qgates.MCMatrixGate(0, [1,2], qclab.qgates.SWAP.matrix, "CSWAP"));
 
     % -------------------- Stage 3: Apply Du^-1 --------------------
-    u_inv = 1./u;  % Inverse of u
+    u_inv = mu./u;  % Inverse of u
     Du_inv = qclab.qgates.MCMatrixGate(0, 2:n+2, MakeUnitary(diag(u_inv)), "U_Du^-1");
     circ.push_back(Du_inv);
 
@@ -43,7 +48,7 @@ if nargin == 3
 
     % -------------------- Stage 4: Prepare shifted vectors --------------------
     u_shift = zeros(2^n,1);
-    u_shift(2:end) = 1./u(1:end-1);   % Shifted inverse of u
+    u_shift(2:end) = mu./u(1:end-1);   % Shifted inverse of u
     v_shift = zeros(2^n,1);
     v_shift(2:end) = v(1:end-1);       % Shifted v
 
@@ -80,7 +85,7 @@ else
     circ.push_back(qclab.qgates.MCMatrixGate(0, [1+offset, 2+offset], qclab.qgates.SWAP.matrix, "CSWAP"));
 
     % -------------------- Stage 3: Apply Du^-1 --------------------
-    u_inv = 1./u;
+    u_inv = mu./u;
     Du_inv = qclab.qgates.MCMatrixGate(0, 2+offset:n+2+offset, MakeUnitary(diag(u_inv)), "U Du^-1");
     circ.push_back(Du_inv);
 
@@ -88,7 +93,7 @@ else
 
     % -------------------- Stage 4: Prepare shifted vectors --------------------
     u_shift = zeros(2^n,1);
-    u_shift(2:end) = 1./u(1:end-1);
+    u_shift(2:end) = mu./u(1:end-1);
     v_shift = zeros(2^n,1);
     v_shift(2:end) = v(1:end-1);
 

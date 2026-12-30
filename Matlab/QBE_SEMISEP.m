@@ -16,7 +16,7 @@ function [tot, circ, alpha, beta] = QBE_SEMISEP(u, v)
 %       tot   - Total number of qubits used in the circuit.
 %       circ  - qclab.QCircuit object implementing the block-encoding.
 %       alpha - Product of norms of u and v.
-%       beta  - Scaling factor (2*N^2).
+%       beta  - Scaling factor (2*N^2/min(abs(u/norm(u)))).
 %
 
 N = length(u);
@@ -36,7 +36,7 @@ tot = 3*n + 7;
 
 % Scaling factors
 alpha = norm(u) * norm(v);
-beta  = 2 * N^2;
+beta  = 2 * N^2 / min(abs(u_norm));   % 1/u is scaled by min(abs(u_norm)) in Dz_Gate
 
 % Initialize circuit
 circ = qclab.QCircuit(tot);
